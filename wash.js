@@ -88,8 +88,8 @@ function setup(section) {
   const verb = scene.room ? '청소' : '세차', stage = section.querySelector('.stage');
   stage.innerHTML = `<img class="clean" src="img/${key}.webp" alt="${scene.name}${scene.room ? '' : ' 옆모습'}"><img class="dirty" src="img/${key}dirty.webp" alt="">
     <canvas></canvas>
-    <div class="slide" role="slider" tabindex="0" aria-label="${scene.name} ${verb}하기" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-valuetext="${verb} 전"><i></i><span class="knob"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span class="hint">오른쪽으로 드래그</span></div>
-    <button class="again" type="button">다시 더럽히기</button>`;
+    <div class="slide" role="slider" tabindex="0" aria-label="${scene.name} ${verb}하기" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-valuetext="${verb} 전"><i></i><span class="knob"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span class="hint">오른쪽으로 밀어 닦기</span></div>
+    <button class="again" type="button">다시 닦아 보기</button>`;
   const [clean, dirty] = stage.querySelectorAll('img'), view = stage.querySelector('canvas');
   const slide = stage.querySelector('.slide'), hint = stage.querySelector('.hint'), again = stage.querySelector('.again');
   stage.classList.add('idle');
@@ -148,7 +148,7 @@ function setup(section) {
     stage.style.setProperty('--p', p);
     if (pc !== shown) {
       shown = pc; slide.setAttribute('aria-valuenow', pc); slide.setAttribute('aria-valuetext', pc ? `${verb} ${pc}%` : verb + ' 전');
-      hint.textContent = pc ? pc + '%' : '오른쪽으로 드래그';
+      hint.textContent = pc ? pc + '%' : '오른쪽으로 밀어 닦기';
     }
     const f = (span[0] + front * span[1] - box[0]) / box[2];
     if (!P) { dirty.style.clipPath = `inset(-1px -1px -1px ${Math.max(0, f * 100)}%)`; dirty.style.opacity = fade; return; }
